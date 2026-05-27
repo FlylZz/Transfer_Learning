@@ -1,0 +1,29 @@
+# IDE
+.idea/
+.vscode/
+
+# Python 虚拟环境
+.venv/
+env/
+venv/
+
+# 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 模型权重（太大，不进 git，从 HuggingFace 重新下载）
+model/
+
+# 训练产出
+checkpoints/
+logs/
+runs/
+
+# 数据（可选：如果数据敏感则取消下面注释）
+# data/
+
+# OS
+.DS_Store
+Thumbs.db

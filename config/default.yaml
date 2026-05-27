@@ -1,0 +1,59 @@
+# ============================================================
+# BERT 中文文本分类 — 默认配置文件
+# 命令行参数可覆盖此文件中的值（优先级：CLI > yaml）
+# ============================================================
+
+# ---------- 模型配置 ----------
+model:
+  model_type: "bert"                              # 模型类型: bert / bilstm
+  pretrained_path: "./model/bert-base-chinese"   # BERT 预训练模型路径
+  num_classes: 2                                  # 分类类别数
+
+  # --- BERT 专属 ---
+  hidden_size: 768                                # BERT 隐藏层维度
+  freeze_bert: true                               # 是否冻结 BERT 参数
+  layerwise_lr: false                             # 分层学习率 (仅 freeze_bert=false 时生效)
+  lr_bert_base: 0.00001                           # BERT 底层学习率
+  lr_bert_top: 0.00005                            # BERT 顶层学习率
+  lr_classifier: 0.001                            # 分类头学习率
+
+  # --- BiLSTM 专属 ---
+  vocab_size: 21128                               # 词表大小 (BERT tokenizer)
+  embed_dim: 300                                  # 词向量维度
+
+# ---------- 数据配置 ----------
+data:
+  train_path: "./data/train.csv"                  # 训练集路径
+  test_path: "./data/test.csv"                    # 测试集路径
+  valid_path: "./data/validation.csv"             # 验证集路径
+  max_length: 300                                 # 最大序列长度
+
+# ---------- 训练配置 ----------
+training:
+  batch_size: 8                                   # 批次大小
+  epochs: 10                                      # 训练轮数 (配合早停使用)
+  learning_rate: 0.001                            # 学习率
+  weight_decay: 0.0                               # 权重衰减
+  log_interval: 20                                # 日志打印间隔（步）
+  save_dir: "./checkpoints"                       # 模型保存目录
+  shuffle: true                                   # 是否打乱训练集
+  drop_last: true                                 # 是否丢弃最后不完整批次
+  use_amp: true                                   # 混合精度训练（仅 CUDA 生效）
+  early_stopping_patience: 3                      # 早停耐心值 (0=关闭)
+
+# ---------- 评估配置 ----------
+evaluation:
+  batch_size: 8                                   # 评估批次大小
+  model_path: "./checkpoints/best_model.pth"      # 待评估模型路径
+
+# ---------- 可视化配置 ----------
+visualization:
+  log_dir: "./logs"                               # TensorBoard 日志目录
+  use_tensorboard: true                           # 是否启用 TensorBoard
+  log_model_graph: false                          # 是否记录模型图
+  log_confusion_matrix: true                      # 是否记录混淆矩阵
+
+# ---------- 系统配置 ----------
+system:
+  device: "auto"                                  # auto / cuda / cpu
+  seed: 42                                        # 随机种子
